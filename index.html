@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>የኔ Quiz</title>
+<style>
+  body { text-align: center; background: #eef6ff; }
+  button { font-size: 18px; padding: 12px 24px; margin: 6px;
+    background: #1a73e8; color: white; border: none; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h2 id="tiyake"></h2>
+<div id="mircha"></div>
+<p id="wutet"></p>
+
+<script>
+let tiyakewoch = [
+  { t: "ከምሱር📞ወራቤ ዩኒቨርሲቲ በየትኛው ዞን ይገኛል?", m: ["ጉራጌ", "ስልጤ", "ሀላባ"], l: 1 },
+  { t: "ከምሱር📞የኢትዮጵያ ዋና ከተማ ማን ናት?", m: ["አዲስ አበባ", "ጎንደር", "ሀዋሳ"], l: 0 },
+  { t: "ከምሱር📞ድረ-ገጽን ለማሳመር የሚያገለግለው የትኛው ነው?", m: ["HTML", "USB", "CSS"], l: 2 }
+];
+let n = 0, nitib = 0, tekolfual = false;
+
+function asay() {
+  let q = tiyakewoch[n];
+  tekolfual = false;
+  document.getElementById("tiyake").innerHTML = q.t;
+  document.getElementById("wutet").innerHTML = "";
+  let html = "";
+  for (let i = 0; i < q.m.length; i++) {
+    html += `<button onclick="melis(${i})">${q.m[i]}</button>`;
+  }
+  document.getElementById("mircha").innerHTML = html;
+}
+
+function melis(i) {
+  if (tekolfual) return;
+  tekolfual = true;
+  let tikikil = i == tiyakewoch[n].l;
+  if (tikikil) nitib++;
+  document.getElementById("wutet").innerHTML = tikikil ? "✅ ትክክል!" : "❌ ተሳስተዋል";
+  setTimeout(ketay, 1000);
+}
+
+function ketay() {
+  n++;
+  if (n < tiyakewoch.length) return asay();
+  document.getElementById("tiyake").innerHTML = "ውጤትዎ፦ " + nitib + "/" + tiyakewoch.length;
+  document.getElementById("wutet").innerHTML = "";
+  document.getElementById("mircha").innerHTML = `<button onclick="dagim()">እንደገና ጀምር</button>`;
+}
+
+function dagim() { n = 0; nitib = 0; asay(); }
+asay();
+</script>
+</body>
+</html>
